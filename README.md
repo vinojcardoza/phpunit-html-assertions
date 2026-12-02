@@ -225,6 +225,12 @@ composer quality     # lint + analyse
 npx gulp             # watch src/ and run phpcbf, phpcs and PHPStan on save
 ```
 
+## Contributing
+
+Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to report bugs, set up the project and open a pull request. This project follows the [Contributor Covenant Code of Conduct](CODE_OF_CONDUCT.md).
+
+To report a security problem, follow the [security policy](SECURITY.md) rather than opening a public issue.
+
 ## License
 
 Released under the [MIT License](LICENSE).
