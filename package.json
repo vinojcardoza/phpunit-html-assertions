@@ -1,0 +1,23 @@
+{
+    "name": "phpunit-html-assertions",
+    "version": "0.1.0",
+    "private": true,
+    "description": "PHPUnit assertions for testing HTML output: query rendered markup with CSS selectors and assert on elements, attributes and text.",
+    "keywords": [
+        "phpunit",
+        "html",
+        "assertions",
+        "testing",
+        "dom"
+    ],
+    "author": "Vinoj Cardoza",
+    "license": "MIT",
+    "scripts": {
+        "watch": "gulp",
+        "lint:php": "gulp phpcs",
+        "fix:php": "gulp phpcbf"
+    },
+    "devDependencies": {
+        "gulp": "^5.0.1"
+    }
+}

@@ -1,0 +1,54 @@
+<?xml version="1.0"?>
+<ruleset name="PHPUnit HTML Assertions"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:noNamespaceSchemaLocation="vendor/squizlabs/php_codesniffer/phpcs.xsd">
+	<description>Coding standard for phpunit-html-assertions: PSR-12 plus a few extras.</description>
+
+	<!-- What to check (keep in sync with PHP_GLOBS in gulpfile.js). -->
+	<file>src</file>
+	<file>tests</file>
+
+	<exclude-pattern>*/vendor/*</exclude-pattern>
+	<exclude-pattern>*/node_modules/*</exclude-pattern>
+
+	<arg name="extensions" value="php"/>
+	<arg name="basepath" value="."/>
+	<arg name="cache" value=".phpcs-cache"/>
+	<arg name="parallel" value="8"/>
+	<arg name="colors"/>
+	<arg value="sp"/>
+
+	<!-- Base standard. -->
+	<rule ref="PSR12"/>
+
+	<!-- Short array syntax only: [] not array(). -->
+	<rule ref="Generic.Arrays.DisallowLongArraySyntax"/>
+
+	<!-- Variable first in comparisons: flag any Yoda condition. -->
+	<rule ref="Generic.ControlStructures.DisallowYodaConditions"/>
+
+	<!-- No leftover debug calls or aliased functions. -->
+	<rule ref="Generic.PHP.ForbiddenFunctions">
+		<properties>
+			<property name="forbiddenFunctions" type="array">
+				<element key="var_dump" value="null"/>
+				<element key="print_r" value="null"/>
+				<element key="dd" value="null"/>
+				<element key="sizeof" value="count"/>
+				<element key="delete" value="unset"/>
+			</property>
+		</properties>
+	</rule>
+
+	<!-- Strict comparisons (=== / !==). -->
+	<rule ref="Squiz.Operators.ComparisonOperatorUsage">
+		<exclude name="Squiz.Operators.ComparisonOperatorUsage.ImplicitTrue"/>
+	</rule>
+
+	<!-- Tidy whitespace. -->
+	<rule ref="Squiz.WhiteSpace.SuperfluousWhitespace">
+		<properties>
+			<property name="ignoreBlankLines" value="false"/>
+		</properties>
+	</rule>
+</ruleset>

@@ -1,0 +1,20 @@
+# Dependencies
+vendor/
+node_modules/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+composer.lock
+package-lock.json
+.idea/
+.vscode/
+*.swp
+*~
+CLAUDE.md 
+
+# Tool caches
+.phpcs-cache
+.phpstan-cache
+.phpunit.cache
+
